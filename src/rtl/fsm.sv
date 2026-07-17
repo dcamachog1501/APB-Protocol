@@ -1,8 +1,3 @@
-// Define FSM states as an enumerated type
-typedef enum logic [1:0] {IDLE,    // Idle state: waiting for selection
-                          SETUP,   // Setup state: preparing access
-                          ACCESS,  // Access state: performing transaction
-                          ERROR} state; // Error state: indicates a fault
 
 module fsm(
     input logic pclk,        // Clock input
