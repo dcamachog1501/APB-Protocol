@@ -12,11 +12,11 @@ class Transaction;
   
     // Constructor: initialize fields
     function new();
-      paddr  = {MEM_SIZE{1'b0}};
-      pstrb  = {DATA_LANE_SIZE{1'b0}};
-      pwdata = {DATA_LANE_SIZE{1'b0}};
-      pwrite = 1'b0;
-      prdata = {DATA_LANE_SIZE{1'b0}};
+      paddr  = '0;
+      pstrb  = '0;
+      pwdata = '0;
+      pwrite = '0;
+      prdata = '0;
     endfunction
   
     // Copy method: duplicate transaction contents

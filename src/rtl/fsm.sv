@@ -1,11 +1,11 @@
 
 module fsm(
-    input logic pclk,        // Clock input
-    input logic presetn,     // Active-high reset
-    input logic psel,        // Select signal (Slave selected)
-    input logic penable_in,  // Input enable signal (Master enable signal)
-    input logic pready,      // Ready signal from slave
-    input logic pslverr_in,  // Slave error input
+    input  logic pclk,        // Clock input
+    input  logic presetn,     // Active-high reset
+    input  logic psel,        // Select signal (Slave selected)
+    input  logic penable_in,  // Input enable signal (Master enable signal)
+    input  logic pready,      // Ready signal from slave
+    input  logic pslverr_in,  // Slave error input
     output logic penable_out,// Output enable signal
     output logic pslverr_out // Output error signal
 );
@@ -17,10 +17,9 @@ module fsm(
     // Uses negative edge of clock for state transitions
     always @(negedge pclk)
     begin
-        if(presetn)
+        if(!presetn)
         begin
             current_state <= IDLE; // Reset FSM to IDLE
-            next_state    <= IDLE;
         end
         else
             current_state <= next_state; // Update current state
@@ -29,7 +28,11 @@ module fsm(
     // Next-state logic (evaluated on positive edge of clock)
     always @(posedge pclk)
     begin
-        if(!presetn) 
+        if(!presetn)
+        begin
+            next_state    <= IDLE;
+        end
+        else 
         begin
             case(current_state)
                 IDLE  : next_state <= (psel)? SETUP : IDLE;
@@ -43,7 +46,7 @@ module fsm(
     // Output logic (combinational, depends on current state)
     always @(*)
     begin
-        if(presetn) // During reset, clear outputs
+        if(!presetn) // During reset, clear outputs
         begin
             penable_out <= 1'b0;
             pslverr_out <= 1'b0;
@@ -60,7 +63,7 @@ module fsm(
                       pslverr_out <= pslverr_in; // Pass through error input
                 end
                 ACCESS: begin
-                      penable_out <= 1'b0; // Disable during access
+                      penable_out <= 1'b1; // Enable during access
                       pslverr_out <= 1'b0; // No error during access
                 end
                 ERROR : begin
